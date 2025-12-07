@@ -1,0 +1,67 @@
+﻿<Window x:Class="WPF8ModbusRTUDemo.Views.LiveChartsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+        xmlns:local="clr-namespace:WPF8ModbusRTUDemo"
+        mc:Ignorable="d"
+        Title="实时温度监控" Height="650" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="10">
+            <Button Content="{Binding BtnContent}" Command="{Binding ToggleMonitorCommand}" 
+                    Width="100" Height="30"/>
+            <TextBlock Text="{Binding Message}" VerticalAlignment="Center" Margin="10,0,0,0" 
+                       Foreground="Gray"/>
+        </StackPanel>
+
+        <lvc:CartesianChart Grid.Row="1"  Grid.Column="0"
+                            Series="{Binding Series}"
+                            XAxes="{Binding XAxes}"
+                            TooltipTextPaint="{Binding TooltipTextPaint}"
+                            Margin="10">
+        </lvc:CartesianChart>
+
+        <lvc:CartesianChart Grid.Row="1"  Grid.Column="1"
+                            Series="{Binding SeriesLine}"
+                            XAxes="{Binding XAxes}"
+                            TooltipTextPaint="{Binding TooltipTextPaint}"
+                            Margin="10">
+        </lvc:CartesianChart>
+
+        <lvc:PieChart
+            Grid.Row="2"
+            Grid.Column="0"
+            Series="{Binding SeriesAngG}"
+            VisualElements="{Binding VisualElements}"
+            InitialRotation="-225"
+            MaxAngle="270"
+            MinValue="0"
+            MaxValue="150"
+            />
+
+        <lvc:CartesianChart
+            Grid.Row="2" 
+            Grid.Column="1"
+            Series ="{Binding SeriesBar}"
+            XAxes="{Binding XAxesBar}"
+            TooltipTextPaint="{Binding TooltipTextPaint}"
+            LegendTextPaint="{Binding TooltipTextPaint}"
+            ZoomMode="Both"
+            />
+
+        <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Text="提示：此处读取的是 从站1/地址0 的数据" 
+                   HorizontalAlignment="Center" Margin="5"/>
+    </Grid>
+</Window>

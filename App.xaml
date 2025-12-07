@@ -1,0 +1,10 @@
+﻿<Application x:Class="WPF8ModbusRTUDemo.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:WPF8ModbusRTUDemo"
+             xmlns:utils="clr-namespace:WPF8ModbusRTUDemo.Utils"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <utils:BooleanToStringConverter x:Key="BooleanToStringConverter"/>
+    </Application.Resources>
+</Application>
